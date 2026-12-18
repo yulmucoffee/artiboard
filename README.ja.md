@@ -284,7 +284,7 @@ flowchart LR
 | `people` | `[{"id":"ana","name":"Ana","role":"backend"}]` | 順番で色が決まります。任意の `uid` はそのメンバーを1つの claude.ai アカウントに固定します。 |
 | `statuses` | `["qa"]` | 追加のステータス。`done` の前に置かれます |
 | `strings` | `{"v_graph":"依存グラフ"}` | 画面の文言をどの言語でも上書き |
-| `footer` | `"..."` | フッターの文を置き換え |
+| `footer` | `"..."` | ボードの一番下に一行を添える(既定はなし) |
 | `repos` | `[{"repo":"acme/api","label":"api"}]` | プロジェクトの GitHub リポジトリ。エージェントは git remote からボードを見つけ、タスクは `repo` に自分のリポジトリを書けます。 |
 
 </details>

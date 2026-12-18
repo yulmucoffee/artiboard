@@ -358,7 +358,37 @@ const meLane = (d) => {
     listened.filter((p) => /\/messages$/.test(p)).length === 4 && !listened.some((p) => /undefined/.test(p)),
     'one message listener per task in recent activity, each to the task by id'
   );
-  ok(d.querySelectorAll('#activity .line.quiet').length === 3, 'and says when a task has no message yet');
+  ok(
+    d.querySelectorAll('#activity .line').length === 1 && d.querySelectorAll('#activity li').length === 4,
+    'a task with no message yet shows only its heading'
+  );
+  const m14 = [...d.querySelectorAll('#activity li')].find((li) => li.querySelector('.key').textContent === 'M1-4');
+  ok(
+    m14.querySelectorAll('.who').length === 1 && !m14.querySelector('.type'),
+    'the holder who wrote the last message is named once, and an update is not labeled'
+  );
+  ok(
+    d.getElementById('mCount').hidden &&
+      d.getElementById('footer').hidden &&
+      d.getElementById('newBtn').hidden &&
+      !d.getElementById('nowSub') &&
+      d.querySelector('tr.item .deps').textContent === '',
+    'the legend alone counts the tasks; no footer, no button for nothing new, no "none" for no dependencies'
+  );
+  const aboutActivity = d.querySelector('section[data-fold="activity"] .help');
+  ok(
+    d.getElementById('activitySub').hidden &&
+      d.getElementById('hint').hidden &&
+      aboutActivity.title === d.getElementById('activitySub').textContent &&
+      /find/.test(d.getElementById('hintBtn').title),
+    "a section's explanation and the keys wait behind a ?, which says them on hover"
+  );
+  aboutActivity.click();
+  ok(
+    !d.getElementById('activitySub').hidden && aboutActivity.getAttribute('aria-expanded') === 'true',
+    'and shows them in place on a click'
+  );
+  aboutActivity.click();
   d.querySelectorAll('#themeSel button')[2].click();
   await tick();
   ok(
@@ -735,15 +765,48 @@ const meLane = (d) => {
   await settle(b);
   ok(!!b.d.querySelector('.lane .date.late'), 'a due day in the past shows as late');
   ok(
-    !!b.d.querySelector('.rows .why.alert') &&
-      /Past its due day/.test(b.d.querySelector('.rows .why.alert').title) &&
-      /late 1/.test(b.d.getElementById('nowSub').textContent),
+    !!b.d.querySelector('.rows .why.alert') && /Past its due day/.test(b.d.querySelector('.rows .why.alert').title),
     'and needs attention'
   );
   ok(
     /done/.test(b.d.querySelector('.lane .done-list summary').textContent) || !!b.d.querySelector('.lane .done-list'),
     'done work folds under its lane'
   );
+  const dates = b;
+  b = boot({
+    docs: {
+      'tasks/M1-1': { ...seed()['tasks/M1-1'], start: day(-2) },
+      'tasks/M1-5': {
+        key: 'M1-5',
+        title: 'Deploy',
+        feature: 'Ops',
+        status: 'done',
+        owner: 'ana',
+        deps: [],
+        waitingOn: [],
+        claimedBy: null,
+        updatedAt: T0
+      }
+    }
+  });
+  all.push(b);
+  await settle(b);
+  const nowKeys = (rows) => [...b.d.querySelectorAll('#now ' + rows + ' .key')].map((k) => k.textContent);
+  ok(
+    nowKeys('.rows.ready').includes('M1-1') && !nowKeys('.rows:not(.ready)').includes('M1-1'),
+    'a free task past its start day is listed once, under ready work'
+  );
+  const opsShown = () =>
+    [...b.d.querySelectorAll('#filters .chip')].some((c) => /^Ops 1/.test(c.textContent)) &&
+    [...b.d.querySelectorAll('tr.group .gname')].some((g) => g.textContent === 'Ops');
+  const opsGone = () =>
+    ![...b.d.querySelectorAll('#filters .chip')].some((c) => /^Ops/.test(c.textContent)) &&
+    ![...b.d.querySelectorAll('tr.group .gname')].some((g) => g.textContent === 'Ops');
+  ok(opsGone(), 'a feature with only done work shows no chip and no group while done work is hidden');
+  b.d.querySelector('#filters .chip.toggle').click();
+  await tick();
+  ok(opsShown(), 'and both come back with done work');
+  b = dates;
   b.d.querySelector('tr.item').click();
   await tick();
   const fs_ = b.d.getElementById('fStatus');
@@ -1455,7 +1518,7 @@ const meLane = (d) => {
     elsewhere && stayed === 'All groups›shared' && taken && crumb() === 'All groups' && !back(),
     'Backspace on a node in the picture goes up one level like Esc; in the search box or elsewhere it does nothing'
   );
-  const help = () => b.d.querySelector('#codemapBody .cmap-legend .cmap-help');
+  const help = () => b.d.querySelector('#codemapBody .cmap-legend .help');
   const hint = () => b.d.querySelector('#codemapBody .cmap-hint');
   const hintAtFirst = !!hint(),
     tip = help()?.title;

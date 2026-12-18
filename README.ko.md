@@ -284,7 +284,7 @@ flowchart LR
 | `people` | `[{"id":"ana","name":"Ana","role":"backend"}]` | 순서대로 색이 정해져요. 선택 항목 `uid`는 그 사람을 한 claude.ai 계정에 고정해요. |
 | `statuses` | `["qa"]` | 추가 상태, `done` 앞에 놓여요 |
 | `strings` | `{"v_graph":"의존 관계"}` | 화면 문구를 어떤 언어로든 덮어써요 |
-| `footer` | `"..."` | 맨 아래 문구를 바꿔요 |
+| `footer` | `"..."` | 맨 아래에 문구 한 줄을 붙여요(기본은 없음) |
 | `repos` | `[{"repo":"acme/api","label":"api"}]` | 프로젝트의 GitHub 저장소. 에이전트는 git remote로 보드를 찾고, 태스크는 `repo`에 자기 저장소를 적을 수 있어요. |
 
 </details>

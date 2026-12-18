@@ -80,13 +80,16 @@ section{display:flex;flex-direction:column;gap:14px;min-width:0}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .sec-head p{color:var(--muted);font-size:13.5px}
 .sec-head .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+/* help needed once waits behind a ?: it says the text on hover, and a click shows it in place */
+.help{flex:none;width:18px;height:18px;padding:0;border:1px solid var(--line);border-radius:99px;background:none;color:var(--muted);font-size:11px;font-weight:600;line-height:1}
+.help:hover,.help[aria-expanded='true']{color:var(--ink);border-color:var(--text2)}
 /* a section folds from its heading; the choice is remembered in this browser */
 .fold{display:inline-flex;align-items:baseline;gap:8px;background:none;border:0;padding:0;color:inherit;text-align:left}
 .fold::before{content:"";flex:none;width:7px;height:7px;border-right:1.75px solid var(--muted);border-bottom:1.75px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .fold[aria-expanded="false"]::before{transform:translateY(0) rotate(-45deg)}
 .fold:hover h2,.fold:hover .gname{text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 .fold .n{font-size:13px;color:var(--muted);font-weight:500}
-section.folded>.sec-body,section.folded>.sec-head p{display:none}
+section.folded>.sec-body,section.folded>.sec-head p,section.folded>.sec-head .help{display:none}
 section.folded{gap:0}
 .morebtn{align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:13px;font-weight:500}
 .morebtn:hover{text-decoration:underline;text-underline-offset:3px}
@@ -136,9 +139,10 @@ header.top{display:flex;flex-direction:column;gap:14px}
 .newbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .newbtn:disabled{cursor:default;color:var(--muted)}
 .result{font-size:12.5px;color:var(--muted)}
-.hint{margin-left:auto;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.toolbar>.help{margin-left:auto}
+.hint{flex-basis:100%;justify-content:flex-end;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
 kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface);color:var(--text2)}
-@media (max-width:820px){.hint{display:none}}
+@media (max-width:820px){.hint,.toolbar>.help{display:none}}
 /* a site admin's project menu ends the toolbar's first line, so it stays in reach while the board scrolls and does
    not ride on whatever line the toolbar wraps to last */
 .projmenu{position:relative;margin-left:auto}
@@ -261,7 +265,6 @@ td.date{white-space:nowrap}
 .date{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .date.today,.date.slow{color:var(--warn);font-weight:600}
 .date.late{color:var(--danger);font-weight:600}
-td.date .arrow{color:var(--muted);font-size:12px;margin-right:6px}
 .repotag{font-family:var(--f-mono);font-size:11.5px;color:var(--text2);background:var(--sunk);border-radius:4px;padding:0 6px;line-height:19px;white-space:nowrap}
 .lane .done-list summary{cursor:pointer}
 .lane .done-list ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
@@ -279,7 +282,6 @@ td.date .arrow{color:var(--muted);font-size:12px;margin-right:6px}
 .activity .head button:hover{text-decoration:underline;text-underline-offset:3px}
 .activity .line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;color:var(--text2);margin-top:3px}
 .activity .line .text{flex:1 1 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.activity .line.quiet{color:var(--muted);font-size:13px}
 
 /* notices */
 .feed{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
@@ -484,7 +486,6 @@ body[data-view="kanban"] .board{width:max-content;min-width:100%}
 .type.blocker{color:var(--danger);background:var(--danger-soft)}
 .type.handoff{color:var(--accent);background:var(--accent-soft)}
 .sheet .composer{border-top:1px solid var(--line-soft);padding:12px 20px 16px;display:flex;flex-direction:column;gap:8px}
-.composer .send-hint{font-size:12px}
 .err{color:var(--danger);font-size:13px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:var(--surface);border-radius:8px;padding:8px 14px;font-size:13.5px;max-width:calc(100% - 32px)}
 
@@ -573,8 +574,7 @@ td.what .overlap{margin-left:8px}
 .cmap-legend span{display:inline-flex;align-items:center;gap:5px}
 .cmap-legend svg .shape{fill:var(--muted)} .cmap-legend svg .shape.doc{fill:none;stroke:var(--muted);stroke-width:1.5}
 .cmap-legend svg .e{stroke:var(--muted);stroke-width:1.5} .cmap-legend svg .e.calls{stroke-dasharray:4 3} .cmap-legend svg .e.uses{stroke-dasharray:1.5 3} .cmap-legend svg .e.defines{stroke:var(--edge)}
-.cmap-legend .cmap-help{margin-left:auto;flex:none;width:18px;height:18px;padding:0;border:1px solid var(--line);border-radius:99px;background:none;color:var(--muted);font-size:11px;font-weight:600;line-height:1}
-.cmap-legend .cmap-help:hover,.cmap-legend .cmap-help[aria-expanded='true']{color:var(--ink);border-color:var(--text2)}
+.cmap-legend .help{margin-left:auto}
 .cmap-legend .cmap-hint{flex-basis:100%;color:var(--muted)}
 .cmap-legend .cmap-fail{flex-basis:100%;color:var(--danger)}
 .cmap-detail{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:13px}
@@ -638,7 +638,8 @@ td.what .overlap{margin-left:8px}
       <button type="button" class="newbtn" id="newBtn" aria-pressed="false"></button>
       <button type="button" class="newbtn" id="mineBtn" aria-pressed="false" hidden></button>
       <button type="button" class="linkbtn" id="readAll" hidden></button>
-      <span class="hint" aria-hidden="true" id="hint"></span>
+      <button type="button" class="help" id="hintBtn" aria-expanded="false">?</button>
+      <span class="hint" id="hint" hidden></span>
       <div class="projmenu" id="projMenu" hidden>
         <button type="button" class="kebab" id="projMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="projMenuList">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.5" fill="currentColor"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="8" cy="13" r="1.5" fill="currentColor"/></svg>
@@ -652,29 +653,29 @@ td.what .overlap{margin-left:8px}
 
     <div class="view" id="viewDoc" hidden>
       <section data-fold="now">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-now"></h2><span class="n" id="nowN"></span></button><p id="nowSub"></p></div>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-now"></h2><span class="n" id="nowN"></span></button></div>
         <div class="sec-body"><div class="box" id="now"></div></div>
       </section>
       <section data-fold="activity">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-activity"></h2><span class="n" id="activityN"></span></button><p id="activitySub"></p></div>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-activity"></h2><span class="n" id="activityN"></span></button><button type="button" class="help" aria-expanded="false">?</button><p id="activitySub" hidden></p></div>
         <div class="sec-body"><ul class="activity" id="activity"></ul></div>
       </section>
       <section data-fold="notices">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-notices"></h2><span class="n" id="noticesN"></span></button><p id="noticesSub"></p>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-notices"></h2><span class="n" id="noticesN"></span></button><button type="button" class="help" aria-expanded="false">?</button><p id="noticesSub" hidden></p>
           <span class="tools"><button type="button" class="linkbtn" id="noticeRead" hidden></button></span></div>
         <div class="sec-body"><ul class="feed" id="feed"></ul></div>
       </section>
       <section data-fold="notes">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-notes"></h2><span class="n" id="notesN"></span></button><p id="notesSub"></p>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-notes"></h2><span class="n" id="notesN"></span></button><button type="button" class="help" aria-expanded="false">?</button><p id="notesSub" hidden></p>
           <span class="tools"><button type="button" class="linkbtn" id="notesEdit" hidden></button></span></div>
         <div class="sec-body" id="notesBody"></div>
       </section>
       <section data-fold="people">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-people"></h2><span class="n" id="peopleN"></span></button><p id="peopleSub"></p></div>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-people"></h2><span class="n" id="peopleN"></span></button><button type="button" class="help" aria-expanded="false">?</button><p id="peopleSub" hidden></p></div>
         <div class="sec-body"><div class="lanes" id="lanes"></div></div>
       </section>
       <section data-fold="items">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-items"></h2><span class="n" id="itemsN"></span></button><p id="itemsSub"></p></div>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-items"></h2><span class="n" id="itemsN"></span></button><button type="button" class="help" aria-expanded="false">?</button><p id="itemsSub" hidden></p></div>
         <div class="sec-body">
           <div class="filters" id="filters" role="group"></div>
           <div class="scroll" tabindex="0">
@@ -686,23 +687,23 @@ td.what .overlap{margin-left:8px}
         </div>
       </section>
       <section data-fold="codemap">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-codemap"></h2></button><p id="codemapSub"></p></div>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-codemap"></h2></button><button type="button" class="help" aria-expanded="false">?</button><p id="codemapSub" hidden></p></div>
         <div class="sec-body" id="codemapBody"></div>
       </section>
       <section data-fold="rules">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-rules"></h2><span class="n" id="rulesN"></span></button><p id="rulesSub"></p>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-rules"></h2><span class="n" id="rulesN"></span></button><button type="button" class="help" aria-expanded="false">?</button><p id="rulesSub" hidden></p>
           <span class="tools"><button type="button" class="linkbtn" id="rulesEdit" hidden></button></span></div>
         <div class="sec-body" id="rulesBody"></div>
       </section>
       <section data-fold="guide">
-        <div class="sec-head"><button type="button" class="fold"><h2 id="h-guide"></h2></button><p id="guideSub"></p></div>
+        <div class="sec-head"><button type="button" class="fold"><h2 id="h-guide"></h2></button><button type="button" class="help" aria-expanded="false">?</button><p id="guideSub" hidden></p></div>
         <div class="sec-body"><div class="rules guide" id="guide"></div></div>
       </section>
     </div>
 
     <div class="view" id="viewKanban" hidden>
       <section aria-labelledby="h-kanban">
-        <div class="sec-head"><h2 id="h-kanban"></h2><p id="kanbanSub"></p></div>
+        <div class="sec-head"><h2 id="h-kanban"></h2><button type="button" class="help" aria-expanded="false">?</button><p id="kanbanSub" hidden></p></div>
         <div class="kanban" id="kanban"></div>
         <button type="button" class="pan" id="kanbanPrev" hidden></button>
         <button type="button" class="pan" id="kanbanNext" hidden></button>
@@ -711,7 +712,7 @@ td.what .overlap{margin-left:8px}
 
     <div class="view" id="viewGraph" hidden>
       <section aria-labelledby="h-graph">
-        <div class="sec-head"><h2 id="h-graph"></h2><p id="graphSub"></p></div>
+        <div class="sec-head"><h2 id="h-graph"></h2><button type="button" class="help" aria-expanded="false">?</button><p id="graphSub" hidden></p></div>
         <div class="gbar">
           <p class="crit" id="crit"></p>
           <div class="legend" id="glegend"></div>
@@ -739,7 +740,6 @@ td.what .overlap{margin-left:8px}
       back: '← Projects',
       loadFail: 'Could not load tasks ({e})',
       milestone: 'Milestone',
-      tasksCount: '{n} tasks · {d} done',
       lastChange: 'Last change {t}',
       iAm: 'I am',
       st_todo: 'To do',
@@ -765,19 +765,19 @@ td.what .overlap{margin-left:8px}
       newTitle: 'Show only changed tasks',
       newNoticeOnly: 'New notices are in the Notices section',
       readAll: 'Mark all read',
+      keys: 'Keyboard shortcuts',
+      about: 'What this is',
       hint: '<kbd>/</kbd> find · <kbd>j</kbd><kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> views · <kbd>m</kbd> mine · <kbd>Esc</kbd> close',
       h_now: 'Now',
       h_activity: 'Recent activity',
       activitySub: 'The last message on the tasks touched most recently. Open a task for its whole thread.',
       noActivity: 'Nothing has happened yet.',
-      noMsg: 'no message yet',
       theme: 'Theme',
       th_auto: 'Auto',
       th_light: 'Light',
       th_dark: 'Dark',
       mine: 'Mine',
       mineTitle: 'Only tasks assigned to me',
-      lateN: 'late {n}',
       lateNote: 'Past its due day.',
       dueTodayNote: 'Due today.',
       startLateNote: 'Its start day passed and nobody has it.',
@@ -896,7 +896,6 @@ td.what .overlap{margin-left:8px}
       codemapTasks: 'Open tasks touching this',
       touches: 'Code',
       f_touches: 'Touches',
-      touchesNone: 'No code named yet. Agents name the files they change here, and so can you.',
       touchPh: 'File path or symbol name',
       addTouch: 'Add',
       removeTouch: 'Remove {x}',
@@ -915,7 +914,6 @@ td.what .overlap{margin-left:8px}
       s_saved: 'Saved.',
       moreN: '{n} more',
       showDone: 'Show done {n}',
-      doneHidden: '{n} done hidden',
       f_start: 'Start',
       f_repo: 'Repo',
       repoNone: 'None',
@@ -944,7 +942,6 @@ td.what .overlap{margin-left:8px}
       h_graph: 'Dependency graph',
       graphSub:
         'A column unlocks when the columns to its left are done. Hover a task to keep only what it depends on and unlocks. Zoom with ⌘ or Ctrl and the wheel.',
-      nowSub: 'In progress {a} · review {b} · blocked {c}',
       noneYet: 'Nothing claimed yet',
       meTag: 'me',
       total: '{n} tasks',
@@ -979,7 +976,6 @@ td.what .overlap{margin-left:8px}
       claimFail: 'Could not claim ({e})',
       saveFail: 'Could not save ({e})',
       postFail: 'Could not post ({e})',
-      laneOpen: '{n} open',
       laneEmpty: 'Nothing assigned. Pick from “Ready to pick” above.',
       laneNoMatch: 'Nothing matches the filter.',
       laneDone: 'Done {n}',
@@ -995,7 +991,6 @@ td.what .overlap{margin-left:8px}
       filterGroup: 'Filter by feature',
       th: ['Key', 'Item', 'Depends on', 'Owner', 'Status', 'Dates', 'Updated'],
       doneOf: '{d}/{n} done',
-      none: 'none',
       noMatch: 'No task matches the filter.',
       noNotices: 'No notices yet.',
       noticePh: 'Post a notice as {p}',
@@ -1044,8 +1039,6 @@ td.what .overlap{margin-left:8px}
       next: 'Next task',
       close: 'Close',
       untitled: '(untitled)',
-      footer:
-        'Do not put secrets (keys, tokens, passwords) on this board. “New” markers are remembered in this browser only.',
       ago_now: 'just now',
       ago_m: '{n}m ago',
       ago_h: '{n}h ago',
@@ -1081,7 +1074,6 @@ td.what .overlap{margin-left:8px}
       back: '← 프로젝트',
       loadFail: '태스크를 불러오지 못했어요 ({e})',
       milestone: '마일스톤',
-      tasksCount: '태스크 {n}개 · 완료 {d}',
       lastChange: '마지막 변화 {t}',
       iAm: '나는',
       st_todo: '할 일',
@@ -1107,19 +1099,19 @@ td.what .overlap{margin-left:8px}
       newTitle: '바뀐 태스크만 보기',
       newNoticeOnly: '새 공지는 문서 보기의 공지에 있어요',
       readAll: '모두 읽음',
+      keys: '단축키',
+      about: '설명',
       hint: '<kbd>/</kbd> 찾기 · <kbd>j</kbd><kbd>k</kbd> 이동 · <kbd>Enter</kbd> 열기 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 보기 · <kbd>m</kbd> 내 것 · <kbd>Esc</kbd> 닫기',
       h_now: '지금',
       h_activity: '최근 활동',
       activitySub: '가장 최근에 움직인 태스크의 마지막 메시지예요. 전체 스레드는 태스크를 열어 보세요.',
       noActivity: '아직 움직임이 없어요.',
-      noMsg: '메시지 없음',
       theme: '테마',
       th_auto: '자동',
       th_light: '밝게',
       th_dark: '어둡게',
       mine: '내 것',
       mineTitle: '나에게 배정된 태스크만',
-      lateN: '지남 {n}',
       lateNote: '마감일이 지났어요.',
       dueTodayNote: '오늘이 마감이에요.',
       startLateNote: '착수일이 지났는데 아무도 맡지 않았어요.',
@@ -1235,7 +1227,6 @@ td.what .overlap{margin-left:8px}
       codemapTasks: '여기를 건드리는 열린 태스크',
       touches: '코드',
       f_touches: '건드리는 코드',
-      touchesNone: '아직 적힌 코드가 없어요. 에이전트는 바꾸는 파일을 여기에 적고, 사람도 적을 수 있어요.',
       touchPh: '파일 경로나 심볼 이름',
       addTouch: '추가',
       removeTouch: '{x} 빼기',
@@ -1254,7 +1245,6 @@ td.what .overlap{margin-left:8px}
       s_saved: '저장했어요.',
       moreN: '{n}개 더 보기',
       showDone: '완료 보기 {n}',
-      doneHidden: '완료 {n}개 숨김',
       f_start: '착수일',
       f_repo: '저장소',
       repoNone: '없음',
@@ -1283,7 +1273,6 @@ td.what .overlap{margin-left:8px}
       h_graph: '선행 그래프',
       graphSub:
         '왼쪽 단계가 끝나야 오른쪽이 풀려요. 태스크에 마우스를 올리면 앞뒤로 이어진 것만 남아요. ⌘ 또는 Ctrl+휠로 확대·축소해요.',
-      nowSub: '진행 중 {a} · 검토 {b} · 막힘 {c}',
       noneYet: '아직 집은 일 없음',
       meTag: '나',
       total: '{n}개',
@@ -1318,7 +1307,6 @@ td.what .overlap{margin-left:8px}
       claimFail: '집지 못했어요 ({e})',
       saveFail: '저장하지 못했어요 ({e})',
       postFail: '남기지 못했어요 ({e})',
-      laneOpen: '진행 중인 일 {n}개',
       laneEmpty: '맡은 일이 없어요. 위 ‘바로 집을 수 있는 일’에서 고르세요.',
       laneNoMatch: '찾는 조건에 맞는 일이 없어요.',
       laneDone: '완료 {n}개',
@@ -1334,7 +1322,6 @@ td.what .overlap{margin-left:8px}
       filterGroup: '기능으로 거르기',
       th: ['번호', '항목', '선행', '담당', '상태', '날짜', '최근'],
       doneOf: '{d}/{n} 완료',
-      none: '없음',
       noMatch: '찾는 조건에 맞는 태스크가 없어요.',
       noNotices: '아직 공지가 없어요.',
       noticePh: '{p}(으)로 공지 남기기',
@@ -1383,7 +1370,6 @@ td.what .overlap{margin-left:8px}
       next: '다음 태스크',
       close: '닫기',
       untitled: '(제목 없음)',
-      footer: '이 판에는 비밀값(키, 토큰, 비밀번호)을 쓰지 않아요. ‘새 소식’ 표시는 이 브라우저에만 기억돼요.',
       ago_now: '방금',
       ago_m: '{n}분 전',
       ago_h: '{n}시간 전',
@@ -2370,14 +2356,6 @@ td.what .overlap{margin-left:8px}
       b = dueChip(t);
     return a && b ? el('span', { class: 'dates' }, [a, b]) : a || b;
   }
-  // the table shows the whole span: start → due
-  function dateCell(t) {
-    if (knownStatus(t) === 'done') return dateChip(t);
-    var a = startOf(t),
-      s0 =
-        knownStatus(t) === 'todo' ? startChip(t) : a ? el('span', { class: 'arrow', text: dayLabel(a) + ' →' }) : null;
-    return el('span', { class: 'dates' }, [s0, dueChip(t)]);
-  }
 
   // ---------- repositories (meta/config.repos) and PR links ----------
   var REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -2690,11 +2668,18 @@ td.what .overlap{margin-left:8px}
     $('readAll').textContent = T('readAll');
     $('noticeRead').textContent = T('noticeRead');
     kbdText($('hint'), T('hint'));
-    // each section's heading and the line under it; the now section's line counts, so renderNow writes it
+    $('hintBtn').title = T('hint')
+      .replace(/<\/kbd><kbd>/g, ' ')
+      .replace(/<\/?kbd>/g, '');
+    $('hintBtn').setAttribute('aria-label', T('keys'));
+    // each section's heading, and what it is for behind the ? before it
     ['now', 'activity', 'people', 'items', 'codemap', 'notices', 'notes', 'rules', 'guide', 'kanban', 'graph'].forEach(
       function (k) {
         $('h-' + k).textContent = T('h_' + k);
-        if (k !== 'now') $(k + 'Sub').textContent = T(k + 'Sub');
+        if (k === 'now') return;
+        var sub = $(k + 'Sub');
+        sub.textContent = sub.previousElementSibling.title = T(k + 'Sub');
+        sub.previousElementSibling.setAttribute('aria-label', T('about'));
       }
     );
     renderTheme();
@@ -2707,7 +2692,8 @@ td.what .overlap{margin-left:8px}
     $('setBtn').textContent = T('settings');
     $('filters').setAttribute('aria-label', T('filterGroup'));
     renderThead();
-    $('footer').textContent = config.footer || T('footer');
+    $('footer').textContent = config.footer || '';
+    $('footer').hidden = !config.footer;
   }
   function renderTheme() {
     var s = $('themeSel'),
@@ -3050,10 +3036,10 @@ td.what .overlap{margin-left:8px}
     allTasks.forEach(function (t) {
       c[knownStatus(t)]++;
     });
-    $('mCount').textContent = !loaded
-      ? loadingText()
-      : T('tasksCount', { n: allTasks.length, d: c.done }) +
-        (archived.length ? ' · ' + T('archivedCount', { n: archived.length }) : '');
+    // the legend under the bar counts the tasks; only what it leaves out is said here
+    var mc = $('mCount');
+    mc.textContent = !loaded ? loadingText() : archived.length ? T('archivedCount', { n: archived.length }) : '';
+    mc.hidden = !mc.textContent;
     var last = tasks
       .map(lastTouch)
       .concat(
@@ -3133,6 +3119,7 @@ td.what .overlap{margin-left:8px}
       b.appendChild(document.createTextNode(T('newN', { n: total }) + (newOnly ? T('newViewing') : '')));
     } else b.appendChild(document.createTextNode(T('noNew')));
     b.disabled = !nt && !newOnly;
+    b.hidden = !total && !newOnly;
     b.setAttribute('aria-pressed', String(newOnly));
     b.title = nn && !nt ? T('newNoticeOnly') : T('newTitle');
     $('readAll').hidden = !total;
@@ -3171,6 +3158,14 @@ td.what .overlap{margin-left:8px}
     renderAll();
   });
   $('readAll').addEventListener('click', readAll);
+  // the keys and each section's explanation are read once: a ? says them on hover, a click shows them in place
+  document.querySelectorAll('button.help').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var shown = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(shown));
+      b.nextElementSibling.hidden = !shown;
+    });
+  });
   $('noticeRead').addEventListener('click', function () {
     readNotices();
     renderAll();
@@ -3330,16 +3325,11 @@ td.what .overlap{margin-left:8px}
       .map(function (o) {
         return o.key;
       });
-    var unlockText = unlocks.length
-      ? T('unlocks', {
-          k: unlocks.length > 2 ? unlocks.slice(0, 2).join(', ') + ' +' + (unlocks.length - 2) : unlocks.join(', ')
-        })
-      : '';
     return el('li', {}, [
       el('span', { class: 'key', text: t.key }),
       titleButton(t),
       el('span', { class: 'side', title: unlocks.length ? T('unlocks', { k: unlocks.join(', ') }) : null }, [
-        [t.feature, unlockText].filter(Boolean).join(' · '),
+        t.feature || '',
         dateChip(t)
       ]),
       me && writable()
@@ -3357,17 +3347,6 @@ td.what .overlap{margin-left:8px}
   function renderNow() {
     var box = $('now');
     box.textContent = '';
-    var late = tasks.filter(function (t) {
-      var a = attention(t);
-      return a && a.o === 1;
-    }).length;
-    $('nowSub').textContent = loaded
-      ? T('nowSub', {
-          a: countStatus(tasks, 'doing'),
-          b: countStatus(tasks, 'review'),
-          c: countStatus(tasks, 'blocked')
-        }) + (late ? ' · ' + T('lateN', { n: late }) : '')
-      : '';
     if (!loaded) {
       box.appendChild(emptyNote(loadingText()));
       return;
@@ -3382,8 +3361,9 @@ td.what .overlap{margin-left:8px}
       .map(function (t) {
         return { t: t, a: attention(t) };
       })
+      // a free task whose start day passed is listed once, under ready work with its late start and a claim button
       .filter(function (x) {
-        return x.a;
+        return x.a && !(x.a.o === 4 && ready(x.t));
       })
       .sort(function (x, y) {
         return x.a.o - y.a.o || byKey(x.t, y.t);
@@ -3470,11 +3450,10 @@ td.what .overlap{margin-left:8px}
     if (!db) return;
     ids.forEach(function (id) {
       if (act[id]) return;
-      var a = { off: function () {}, msg: null, ready: false, booting: true };
+      var a = { off: function () {}, msg: null, booting: true };
       act[id] = a;
       var got = function (s) {
         a.msg = s && s.docs && s.docs.length ? s.docs[0].data() : null;
-        a.ready = true;
         if (!a.booting && view === 'doc' && !folded('activity')) renderActivity();
       };
       a.off = db
@@ -3509,17 +3488,20 @@ td.what .overlap{margin-left:8px}
       var t = taskById(id),
         a = act[id],
         m = a && a.msg,
-        when = m && m.at && m.at > lastTouch(t) ? m.at : lastTouch(t);
+        when = m && m.at && m.at > lastTouch(t) ? m.at : lastTouch(t),
+        // the holder who wrote the last message is named once, on its line
+        spoke = !!m && m.author === t.owner;
+      // most messages are notes and updates, so only the other kinds are named
       var line = m
         ? el('div', { class: 'line' }, [
             personChip(m.author),
             m.kind === 'agent' ? el('span', { class: 'agent-mark', text: T('agent') }) : null,
-            m.type && m.type !== 'note' && TYPES.indexOf(m.type) >= 0
+            m.type && m.type !== 'note' && m.type !== 'update' && TYPES.indexOf(m.type) >= 0
               ? el('span', { class: 'type ' + m.type, text: T('ty_' + m.type) })
               : null,
             el('span', { class: 'text', title: m.text || '', text: oneLine(m.text) })
           ])
-        : el('div', { class: 'line quiet', text: a && a.ready ? T('noMsg') : T('loading') });
+        : null;
       ul.appendChild(
         el('li', {}, [
           el('div', { class: 'at' }, [el('span', { text: ago(when) }), newDot(isNew(t))]),
@@ -3531,8 +3513,8 @@ td.what .overlap{margin-left:8px}
                 onclick: opens(t)
               }),
               statusChip(knownStatus(t)),
-              t.owner ? personChip(t.owner) : null,
-              agentMark(t)
+              t.owner && !spoke ? personChip(t.owner) : null,
+              spoke ? null : agentMark(t)
             ]),
             line
           ])
@@ -3565,8 +3547,7 @@ td.what .overlap{margin-left:8px}
           el('div', { class: 'head' }, [
             el('strong', { text: p.name || p.id }),
             p.id === me && people.length > 1 ? el('span', { class: 'me', text: T('meTag') }) : null,
-            p.role ? el('span', { class: 'muted', text: p.role }) : null,
-            el('span', { class: 'muted', text: T('laneOpen', { n: openAll.length }) })
+            p.role ? el('span', { class: 'muted', text: p.role }) : null
           ]),
           !loaded
             ? emptyNote(loadingText())
@@ -3584,12 +3565,11 @@ td.what .overlap{margin-left:8px}
       );
     });
   }
-  // an open task in a person's lane: status, key and title, then its feature, repo, what it waits on and its branch
+  // an open task in a person's lane: status, key and title, then its feature, repo and what it waits on
   function laneItem(t) {
     var u = unmet(t),
       bits = [t.feature, t.repo];
     if (u.length) bits.push(T('waitingDeps', { k: u.join(', ') }));
-    if (t.branch) bits.push(t.branch);
     return el('li', {}, [
       el('span', { class: 't' }, [
         statusChip(knownStatus(t)),
@@ -3656,7 +3636,9 @@ td.what .overlap{margin-left:8px}
             })
           : hits,
         shut = !!groupFold[f] && !filtering();
-      body.appendChild(groupRow(f, all, hits.length - list.length, shut));
+      // a feature whose work is all done and hidden shows nothing until done work is shown
+      if (!list.length) return;
+      body.appendChild(groupRow(f, all, shut));
       if (shut) return;
       list.forEach(function (t) {
         order.push(t.id);
@@ -3669,7 +3651,8 @@ td.what .overlap{margin-left:8px}
   function tableNote(text) {
     return el('tr', {}, [el('td', { colspan: '7', class: 'empty', text: text })]);
   }
-  // a chip per feature with how many of its tasks show, and the switch that shows done work
+  // a chip per feature with how many of its tasks show, none for a feature with nothing to show, and the switch that
+  // shows done work
   function featureChips(fs, hideDone) {
     var fr = $('filters');
     fr.textContent = '';
@@ -3685,6 +3668,7 @@ td.what .overlap{margin-left:8px}
         .filter(function (t) {
           return !hideDone || knownStatus(t) !== 'done';
         }).length;
+      if (!n && f !== 'all' && f !== featureFilter) return;
       fr.appendChild(
         button({
           class: 'chip',
@@ -3715,8 +3699,8 @@ td.what .overlap{margin-left:8px}
         })
       );
   }
-  // a feature's header row, which folds the group: its name, how much is done and how much done work is hidden
-  function groupRow(f, all, hidden, shut) {
+  // a feature's header row, which folds the group: its name and how much is done
+  function groupRow(f, all, shut) {
     return el('tr', { class: 'group' }, [
       el('th', { colspan: '7', scope: 'colgroup' }, [
         button(
@@ -3733,12 +3717,7 @@ td.what .overlap{margin-left:8px}
           },
           [
             el('span', { class: 'gname', text: f }),
-            el('span', {
-              class: 'n',
-              text:
-                T('doneOf', { d: countStatus(all, 'done'), n: all.length }) +
-                (hidden ? ' · ' + T('doneHidden', { n: hidden }) : '')
-            })
+            el('span', { class: 'n', text: T('doneOf', { d: countStatus(all, 'done'), n: all.length }) })
           ]
         )
       ])
@@ -3758,34 +3737,29 @@ td.what .overlap{margin-left:8px}
         el('td', { class: 'what' }, [
           button({ text: titleOf(t) }),
           overlapFlag(t),
-          t.repo || t.branch
-            ? el('span', { class: 'sub' }, [repoTag(t), t.repo && t.branch ? ' ' : null, t.branch || null])
-            : null
+          t.repo ? el('span', { class: 'sub' }, [repoTag(t)]) : null
         ]),
         el('td', { class: 'deps' }, [depsCell(t)]),
         el('td', {}, [personChip(t.owner), ' ', agentMark(t)]),
         el('td', {}, [statusChip(knownStatus(t))]),
-        el('td', { class: 'date' }, [dateCell(t)]),
+        el('td', { class: 'date' }, [dateChip(t)]),
         el('td', { class: 'when', text: ago(lastTouch(t)) })
       ]
     );
   }
-  // a task's dependencies, the ones still unfinished marked
+  // a task's dependencies, the ones still unfinished marked; none leaves the cell empty
   function depsCell(t) {
-    var u = unmet(t),
-      ds = depsOf(t);
-    return ds.length
-      ? el(
-          'span',
-          {},
-          ds.map(function (k, i) {
-            return el('span', {
-              class: u.indexOf(k) >= 0 && knownStatus(t) !== 'done' ? 'wait' : 'ok',
-              text: (i ? ', ' : '') + k
-            });
-          })
-        )
-      : el('span', { class: 'ok', text: T('none') });
+    var u = unmet(t);
+    return el(
+      'span',
+      {},
+      depsOf(t).map(function (k, i) {
+        return el('span', {
+          class: u.indexOf(k) >= 0 && knownStatus(t) !== 'done' ? 'wait' : 'ok',
+          text: (i ? ', ' : '') + k
+        });
+      })
+    );
   }
 
   function renderFeed() {
@@ -4137,7 +4111,7 @@ td.what .overlap{margin-left:8px}
   function codeBlock(t, values) {
     var mine = touchesOf(t),
       editable = writable() && !!me;
-    if (!mine.length && !(maps && maps.length)) return null;
+    if (!mine.length && !(editable && maps && maps.length)) return null;
     var overlaps = overlapsOf(t);
     var input = el('input', {
       type: 'text',
@@ -4192,9 +4166,7 @@ td.what .overlap{margin-left:8px}
       ]);
     }
     return sheetBlock(T('touches'), 'code', [
-      mine.length
-        ? el('div', { class: 'touches' }, mine.map(chip))
-        : el('p', { class: 'muted aside', text: T('touchesNone') }),
+      mine.length ? el('div', { class: 'touches' }, mine.map(chip)) : null,
       overlaps.length
         ? el(
             'ul',
@@ -5576,7 +5548,7 @@ td.what .overlap{margin-left:8px}
     // the hint is needed once, so it waits behind a ? that says it on hover; shown in place, the ? keeps the focus
     var hint = el('span', { class: 'cmap-hint', text: T('codemapHint') }),
       help = button({
-        class: 'cmap-help',
+        class: 'help',
         text: '?',
         title: T('codemapHint'),
         'aria-label': T('codemapHelp'),
@@ -7066,17 +7038,14 @@ td.what .overlap{margin-left:8px}
   }
   function sheetHead(t) {
     var waiting = unmet(t);
+    // status, holder and repo are the fields below, and the claim line names the agent, so the tags say the rest
     return el('div', { class: 'block' }, [
       el('div', { class: 'sheet-tags' }, [
-        el('span', { class: 'tag', text: t.feature || '' }),
-        repoTag(t),
-        statusChip(knownStatus(t)),
+        t.feature ? el('span', { class: 'tag', text: t.feature }) : null,
         t.archivedAt
           ? el('span', { class: 'tag', text: T('archivedOn', { d: dayLabel(localDay(t.archivedAt)) }) })
           : null,
-        personChip(t.owner),
-        dateChip(t),
-        agentMark(t)
+        dateChip(t)
       ]),
       el('h2', { id: 'sheetTitle', text: titleOf(t) }),
       knownStatus(t) !== 'done' && waiting.length
@@ -7159,7 +7128,7 @@ td.what .overlap{margin-left:8px}
       ty.appendChild(el('option', { value: x, text: T('ty_' + x) }));
     });
     ty.value = values.msgType || 'note';
-    var send = button({ class: 'btn primary', text: T('post') });
+    var send = button({ class: 'btn primary', text: T('post'), title: T('sendHint') });
     send.addEventListener('click', function () {
       var v = ta.value.trim();
       if (!v) return;
@@ -7185,11 +7154,7 @@ td.what .overlap{margin-left:8px}
         send.click();
       }
     });
-    return el('div', { class: 'composer' }, [
-      warnLine(),
-      ta,
-      el('div', { class: 'form-row' }, [ty, send, el('span', { class: 'muted send-hint', text: T('sendHint') })])
-    ]);
+    return el('div', { class: 'composer' }, [warnLine(), ta, el('div', { class: 'form-row' }, [ty, send])]);
   }
   function sheetNav(t) {
     var idx = order.indexOf(t.id);

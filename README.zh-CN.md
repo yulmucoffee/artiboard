@@ -284,7 +284,7 @@ flowchart LR
 | `people` | `[{"id":"ana","name":"Ana","role":"backend"}]` | 顺序决定颜色。可选的 `uid` 把该成员固定到一个 claude.ai 账号。 |
 | `statuses` | `["qa"]` | 额外状态，放在 `done` 之前 |
 | `strings` | `{"v_graph":"依赖图"}` | 用任意语言覆盖任意界面文案 |
-| `footer` | `"..."` | 替换页脚文字 |
+| `footer` | `"..."` | 在看板底部加一行文字(默认没有) |
 | `repos` | `[{"repo":"acme/api","label":"api"}]` | 项目的 GitHub 仓库。Agent 通过 git remote 找到看板，每个任务可以在 `repo` 中写明所属仓库。 |
 
 </details>

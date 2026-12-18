@@ -2,6 +2,25 @@
   "repo": "https://github.com/yulmucoffee/artiboard",
   "versions": [
     {
+      "version": "1.23.9",
+      "date": "2026-12-18",
+      "prs": [
+        68
+      ],
+      "lines": {
+        "en": [
+          "The board page shows less at once: each section's explanation and the keyboard keys wait behind a ?, and the count line, the empty news button and the default footer are gone.",
+          "Recent activity names the person who wrote the last message once and labels only questions, answers, handoffs and blockers; a task with no message shows just its heading.",
+          "A ready task past its start day is listed once, a feature whose work is all done shows no chip or group until done work is shown, and branches stay in the task sheet."
+        ],
+        "ko": [
+          "보드 페이지에 한꺼번에 보이는 것이 줄었어요. 섹션 설명과 단축키는 ? 뒤에 있고, 개수 줄, 빈 새 소식 단추, 기본 맨 아래 문구는 없어졌어요.",
+          "최근 활동은 마지막 글쓴이를 한 번만 적고, 질문·답·인계·막힘만 표시해요. 메시지가 없는 태스크는 제목 줄만 보여요.",
+          "착수일이 지난 집을 수 있는 일은 한 번만 나오고, 다 끝난 기능은 완료 보기 전까지 칩과 묶음이 숨고, 브랜치는 태스크 창에만 있어요."
+        ]
+      }
+    },
+    {
       "version": "1.23.8",
       "date": "2026-12-18",
       "prs": [
