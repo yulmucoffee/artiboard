@@ -2,6 +2,21 @@
   "repo": "https://github.com/yulmucoffee/artiboard",
   "versions": [
     {
+      "version": "1.23.8",
+      "date": "2026-12-18",
+      "prs": [
+        67
+      ],
+      "lines": {
+        "en": [
+          "The self-hosted server runs on patched versions of the libraries it uses, closing four published security advisories."
+        ],
+        "ko": [
+          "자체 호스팅 서버가 쓰는 라이브러리를 보안 패치가 들어간 버전으로 올려, 공개된 보안 권고 네 건을 막았어요."
+        ]
+      }
+    },
+    {
       "version": "1.23.7",
       "date": "2026-11-09",
       "prs": [

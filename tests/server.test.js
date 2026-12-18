@@ -311,7 +311,7 @@ for (const backend of backends) {
         assert.equal(over.error, false, 'override lets a person-approved change through');
         assert.deepEqual(await last('h1'), { text: 'changed title, milestone (override)', author: them }, 'and the thread says so');
         const start = (await call(other, 'board_start', { project: P, ready: 50, rules: false, peek: true })).value;
-        assert.match(start, new RegExp(`^to review \\(\\d+\\):\\n(?:.*\\n)*${K('h1')} https://example.com/pr/2 (due \\S+ )?retitled · ${me}$`, 'm'), 'others\' work in review is listed with its PR and who to ask');
+        assert.match(start, new RegExp(`^to review \\(\\d+\\):\\n(?:.*\\n)*${K('h1')} https://example.com/pr/2 (due \\S+ (?:late )?)?retitled · ${me}$`, 'm'), 'others\' work in review is listed with its PR and who to ask');
         const own = (await call(board, 'board_start', { project: P, ready: 50, rules: false, peek: true })).value;
         assert.doesNotMatch(own.split('\nto review')[1] || '', new RegExp(K('h1')), 'not to its own holder, who sees it under mine');
         assert.match((await call(other, 'board_post', { project: P, task: K('h1'), status: 'done', branch: 'x' })).value, /^not_yours: .*review it/, 'a reviewer changes only the status');
