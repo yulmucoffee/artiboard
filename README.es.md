@@ -284,7 +284,7 @@ flowchart LR
 | `people` | `[{"id":"ana","name":"Ana","role":"backend"}]` | El orden fija los colores. Un `uid` opcional fija a la persona a una cuenta de claude.ai. |
 | `statuses` | `["qa"]` | Estados adicionales, colocados antes de `done` |
 | `strings` | `{"v_graph":"Dependencias"}` | Sobrescribe cualquier texto de la interfaz, en cualquier idioma |
-| `footer` | `"..."` | Sustituye la línea del pie |
+| `footer` | `"..."` | Una línea al pie del tablero (ninguna por defecto) |
 | `repos` | `[{"repo":"acme/api","label":"api"}]` | Los repositorios de GitHub del proyecto. Los agentes encuentran el tablero desde su git remote, y cada tarea puede nombrar el suyo en `repo`. |
 
 </details>
