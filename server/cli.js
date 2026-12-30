@@ -55,22 +55,30 @@ const USAGE = `usage: artiboard <command> [options]   (--env FILE loads settings
 
 ${MAP_USAGE}`;
 
-const { positionals: [cmd, sub, ...args], values: o } = parseArgs({
-  allowPositionals: true,
-  options: {
-    env: { type: 'string' }, port: { type: 'string' }, host: { type: 'string' },
-    person: { type: 'string' }, name: { type: 'string' }, email: { type: 'string' }, access: { type: 'string' }, label: { type: 'string' },
-    projects: { type: 'string' }, project: { type: 'string' }, id: { type: 'string' }, title: { type: 'string' }, lang: { type: 'string' },
-    file: { type: 'string' }, out: { type: 'string' }, map: { type: 'string' }, repos: { type: 'string' }, help: { type: 'boolean', short: 'h' },
-    repo: { type: 'string' }, root: { type: 'string' }, limit: { type: 'string' },
-  },
-});
+const die = (msg) => { console.error(msg); process.exit(1); };
+const OPTIONS = {
+  env: { type: 'string' }, port: { type: 'string' }, host: { type: 'string' },
+  person: { type: 'string' }, name: { type: 'string' }, email: { type: 'string' }, access: { type: 'string' }, label: { type: 'string' },
+  projects: { type: 'string' }, project: { type: 'string' }, id: { type: 'string' }, title: { type: 'string' }, lang: { type: 'string' },
+  file: { type: 'string' }, out: { type: 'string' }, map: { type: 'string' }, repos: { type: 'string' }, help: { type: 'boolean', short: 'h' },
+  repo: { type: 'string' }, root: { type: 'string' }, limit: { type: 'string' },
+};
+let parsed;
+try {
+  parsed = parseArgs({ allowPositionals: true, options: OPTIONS });
+} catch (e) {
+  die(`${e.message}\n\n${USAGE}`);
+}
+const { positionals: [cmd, sub, ...args], values: o } = parsed;
+if (o.help) {
+  console.log(USAGE);
+  process.exit(0);
+}
 if (o.env) process.loadEnvFile(o.env);
 if (o.port) process.env.PORT = o.port;
 if (o.host) process.env.HOST = o.host;
 
-const die = (msg) => { console.error(msg); process.exit(1); };
-if (!cmd || o.help) die(USAGE);
+if (!cmd) die(USAGE);
 const cfg = loadConfig();
 const store = await openStore(cfg);
 const need = (...keys) => { for (const k of keys) if (!o[k]) die(`--${k} is required\n\n${USAGE}`); };

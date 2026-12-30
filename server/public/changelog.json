@@ -2,6 +2,21 @@
   "repo": "https://github.com/yulmucoffee/artiboard",
   "versions": [
     {
+      "version": "1.23.10",
+      "date": "2026-12-30",
+      "prs": [
+        71
+      ],
+      "lines": {
+        "en": [
+          "On the command line, --help now succeeds, and a mistyped option shows what was wrong and the usage instead of a Node stack trace."
+        ],
+        "ko": [
+          "명령줄에서 --help가 정상 종료되고, 옵션을 잘못 입력하면 Node 스택 트레이스 대신 무엇이 틀렸는지와 사용법이 나옵니다."
+        ]
+      }
+    },
+    {
       "version": "1.23.9",
       "date": "2026-12-18",
       "prs": [

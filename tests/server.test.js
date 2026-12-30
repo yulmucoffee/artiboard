@@ -40,6 +40,15 @@ const UPLOADER = fileURLToPath(new URL('../skills/artiboard/scripts/codemap.mjs'
 const literal = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 if (process.env.AB_SUPABASE === '1') backends.push({ name: 'supabase', env: { ARTIBOARD_BACKEND: 'supabase' } });
 
+test('artiboard --help prints the usage and succeeds; a mistyped option gets a message, not a stack trace', async () => {
+  const cli = (...args) => runCli(process.execPath, [fileURLToPath(new URL('../server/cli.js', import.meta.url)), ...args]);
+  for (const flag of ['--help', '-h']) assert.match((await cli(flag)).stdout, /^usage: artiboard <command>/);
+  const wrong = await cli('serve', '--prot', '1').catch((e) => e);
+  assert.equal(wrong.code, 1);
+  assert.match(wrong.stderr, /^Unknown option '--prot'[^]*^usage: artiboard <command>/m);
+  assert.doesNotMatch(wrong.stderr, /^ +at /m);
+});
+
 for (const backend of backends) {
   describe(`hosted board on ${backend.name}`, () => {
     const R = Math.random().toString(36).slice(2, 8);
